@@ -13,17 +13,19 @@ The Bayesian approach to statistical learning holds great appeal in financial ap
 
 Issue (1.) has been tackled by the recent methodological developments in the reference below, enabling the use of SMC methods that improved scalability properties in both $T$ and $D$.
 
-Issue (2) has been tackled through the recent development of a Python package: `particles_cdssm` which give non MCMC/SMC experts access to the powerful inference methodology.   
+Issue (2.) has been tackled through the recent development of a Python package: `particles_cdssm` which gives non MCMC/SMC experts access to the powerful inference methodology.
 
-The project will involve the use of these methods, using the recently developed software to evaluate the performance of the Bayesian approach 
-
-The project will be of interest to a student wishing to 
-
-
+The project will involve the use of these methods, using the recently developed software to apply these methods to probabilistic forecasting, asset pricing and portfolio construction and could explore different asset classes: (e.g equities, FX rates, crypto etc). The project will involve an industry collaboration, and would be of interest to a student looking to pursue a career in quantitiative finance, or to pursue research in this area. 
 
 ### Prerequisites
 
-- **Essential**: Python: The package `particles_cdssm` that we will be 
-- **Desireable**: Working knowledge of Git/Github for effective collaboration. 
+- **Essential**: Profiency in Python: The package used for the project is in Python, so a reasonable command of the language is essential.
+- **Desireable**: Working knowledge of Git/Github for effective code collaboration, demonstrable interest in financial forecasting.  
+
+Useful (elective) modules for this project would include e.g STAT-0010, STAT-0013/STAT-0018, STAT-0031, STAT-0044. 
 
 
+### References
+
+1. Particle based inference for Continuous-Discrete State Space Models
+2. An Introduction to Sequential Monte Carlo
