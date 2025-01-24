@@ -1,6 +1,6 @@
 ## MSc Project Abstract
 
-- **Title**: Online Asset Pricing, Risk Management and Portfolio Optimisation: A Bayesian forecasting approach via Sequential Monte Carlo (up to 3 students)
+- **Title**: Online Asset Pricing, Risk Management and Portfolio Optimisation: A Bayesian forecasting approach via Sequential Monte Carlo
 - **Supervisor**: Prof. Alexandros Beskos 
 - **Suitability**: MSc Statistics, MSc Data Science 
 
@@ -15,7 +15,7 @@ Issue (1.) has been tackled by the recent methodological developments in the ref
 
 Issue (2.) has been tackled through the recent development of a Python package: `particles_cdssm` which gives non MCMC/SMC experts access to the powerful inference methodology.
 
-The project will involve the use of these methods, using the recently developed software to apply these methods to probabilistic forecasting, asset pricing and portfolio construction and could explore different asset classes: (e.g equities, FX rates, crypto etc). The project will involve an industry collaboration, and would be of interest to a student looking to pursue a career in quantitiative finance, or to pursue research in this area. 
+The project will involve the use of these methods, using the recently developed software to apply these methods to probabilistic forecasting, asset pricing and portfolio construction and could explore different asset classes: (e.g equities, FX rates, crypto etc). The project will involve an industry collaboration, and would be of interest to a student looking to pursue a career in quantitiative finance, or to pursue research in this area. If there is high demand for this project, there is a possiblility of taking on more than one student, where each student focuses on a different application (e.g one works on Portfolio Optimisation, another works on Asset Pricing).
 
 ### Prerequisites
 
@@ -27,5 +27,6 @@ Useful (elective) modules for this project would include e.g STAT-0010, STAT-001
 
 ### References
 
-1. Particle based inference for Continuous-Discrete State Space Models
-2. An Introduction to Sequential Monte Carlo
+1. An Introduction to Sequential Monte Carlo
+2. Particle based inference for Continuous-Discrete State Space Models
+ 
