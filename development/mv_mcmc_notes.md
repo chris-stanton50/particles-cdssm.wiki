@@ -1,3 +1,34 @@
+# Notes for MV MCMC Development
+
+Containers for `SMC`, `fk` and `MCMC`
+
+We want to make the following changes:
+
+1. Be able to define an initial distribution over the first state
+2. A variable observation time schedule, as opposed to assuming equidistant points.
+3. Different choices for the number of imputed points, depending on the distance between the observations.
+
+Issue: 
+
+If we attempt to do 2. above, then the `dtype` of the structured array that represents the paths at different times will be different. For the `SMC` algorithms and the `ParticleHistory` objects, this is not a problem, because the outputs are stored as lists of numpy arrays. 
+
+However, this would be an issue for the the `MCMC` algorithms, as they generate a container of size (niter, T), that uses the same `dtype` to store all of the latent states.
+
+Solution:
+
+Implement the connection between `numerical_schemes.py`, `continuous_discrete_ssms.py`, `feynman_kac.py` and the end `particle_history.py` by using a flexible latent state representation. When you get to the MCMC algorithms, you will have to put some work into coming up with a new state container for the latent x process.
+
+Implement 1. and 2., as 1. is important for testing the smoothing. 2. is important for showing the generality of the approaches over a discrete-discrete framework. 3. has less impact.
+
+To save time, you could implement the MCMC in just the equidistant points case and save the non-equidistant point case for future development.
+
+To do tomorrow: 
+
+- Debug the `multiCDSSM_SMC` and the `modif_smoothing_worker` functions.
+- Go through your files and ensure that imports are going to the correct place, since you have moved everything to `core.py`
+- Go into the `parallel_filt_smth.py` file, and debug with the script with the updates you have made.
+- Write some code that you could run on the cluster that conducts comprehensive tests. Look into Github actions.
+
 # MV-MCMC Implementation
 
 Questions:

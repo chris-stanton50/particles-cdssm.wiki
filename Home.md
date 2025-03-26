@@ -1,38 +1,78 @@
 Welcome to the particles-cdssm wiki!
+We present a high level API below for the functions implemented within the `particles_cdssm` package:
+
+# Algorithms for v0.1
+
+## Online Filtering ($X_t | Y_{1:t}=y_{1:t}$)
+
+### Standard SSMs
+
+- Particle Filters (`particles_cdssm.feynman_kac.SMC`) (new version with `genealogy tracking` included in the `ParticleHistory` object)
+
+### CD-SSMs
+
+- Particle Filters (`particles_cdssm.feynman_kac.CDSSM_SMC`)
+    - Bootstrap Particle Filter 
+        - (`particles_cdssm.feynman_kac.BootstrapDA`)
+        - (`particles_cdssm.feynman_kac.BootstrapReparameterisedDA`)
+    - Guided Particle Filter (Forward Proposals)
+        - (`particles_cdssm.feynman_kac.ForwardGuidedDA`)
+        - (`particles_cdssm.feynman_kac.ForwardReparameterisedDA`)
+    - Guided Particle Filter (Backward Proposals)
+        - (`particles_cdssm.feynman_kac.BackwardGuidedDA`)
+        - (`particles_cdssm.feynman_kac.BackwardReparameterisedDA`)
+
+- Parallel Particle Filters (`particle_cdssm.core.multiCDSSM_SMC`)
+
+Used to run `CDSSM_SMC` algorithms in parallel. To run `SMC` algorithms in parallel, use 
+the corresponding function `particles.core.multiSMC` in the particles package.
+
+## Offline Smoothing ($X_{1:t} | Y_{1:t}=y_{1:t}$)
+
+### Standard SSMs
+
+- Particle-based smoothers (other smoothers for standard SSMs are implemented in the particles package)
+    - Genealogy Tracking (`particles_cdssm.smoothing.backward_sampling_genealogy`)
+
+- Particle MCMC-based smoothers
+    - PIMH (`particles_cdssm.mcmc.PIMH`)
+    - iCMSC (`particles_cdssm.mcmc.ICSMC`)
+
+### CD-SSMs
+
+- Particle-based smoothers 
+    - Genealogy Tracking (`particles_cdssm.smoothing.CDSSM_ParticleHistory.backward_sampling_genealogy`)
+    - FFBS-ON2 (`particles_cdssm.smoothing.CDSSM_ParticleHistory.backward_sampling_ON2`)
+    - FFBS-MCMC (`particles_cdssm.smoothing.CDSSM_ParticleHistory.backward_sampling_mcmc`)
+
+- Parallel Offline Smoothing (`particle_cdssm.core.smoothing_worker`)
+
+Implements a particle based smoothing method, either for standard `SSMs` or for `CD-SSMs` for multiple additive functions. 
+To be used in conjunction with `particles.utils.multiplexer` to run either `SMC` or `CDSSM_SMC` based smoothing algorithms in parallel.
+
+- Particle MCMC-based smoothers
+    - PIMH (`particles_cdssm.mcmc.CDSSM_PIMH`) (*Under Development*)
+    - iCMSC (`particles_cdssm.mcmc.CDSSM_ICSMC`) (*Under Development*)
+
+## Joint Offline Smoothing ($X_{1:t}, \theta | Y_{1:t}=y_{1:t}$)
+
+- Particle MCMC
+    - Particle Marginal Metropolis Hastings (PMMH) (`particles_cdssm.mcmc.CDSSM_PMMH`) (*Under Development*)
+    - Particle Gibbs (PG) (`particles_cdssm.mcmc.CDSSM_ParticleGibbs`) (`backward_step = False`) (*Under Development*)
+    - Particle Gibbs with Backward Step (PGBS) (`particles_cdssm.mcmc.CDSSM_ParticleGibbs`)(`backward_step = True`) (*Under Development*)
 
 
-Focus now on what needs to be done to finish the paper!
+# For future development
 
-## High Priority
+## Online Smoothing for Additive Functionals ($X_{1:t} | Y_{1:t}=y_{1:t}$)
 
-- Finish getting your nice plot to work.
+To be built/tested in the `collectors.py` module. Move to a separate branch before releasing:
 
-### IOU Model
+- Forward Additive-$\mathcal{O}(N^2)$
+- Forward Additive-MCMC
 
-- Debug and run the 'IBM' model in the filtering case.
-- Check that the 'guided' and 'reparameterised' outputs are the same.
+## Joint Online Smoothing ($X_{1:t}, \theta | Y_{1:t}=y_{1:t}$)
 
-### IBM Model
-
-- Debug and run the 'IBM' model in the filtering case.
-- Check that the 'guided' and 'reparameterised' outputs are the same.
-
-### FHN (Fitzhugh-Nagumo) Model
-
-- Look at the paper and come up with a parameterisation
-- Implement the standard and integrated forms of the Fitzhugh-Nagumo model. We can use numerical simulation to check whether the derivation is correct. 
-- Implement some simulation schemes for hypoelliptic diffusions (e.g the locally Gaussian scheme).
-- Come up with a Time Varying CDSSM so that you can test the smoothing in the hypoelliptic case.
-- Run the inference algorithm on the FitzHugh-Nagumo model with real data, using Ito's Formula to transform into an integrated diffusion.
-- In the elliptic case, run an example of a long time series with high observation noise. In this example, offline smoothing methods will perform well, and when extended to the parameter, the PGBS will outperform PG and standard PMMH.   
-
-## Medium Priority
-
-### Linear SDE proxies for a non-linear dynamical system
-
-- When a system is highly non-linear, the approach of taking the 0/1st order approximation of the drift coefficient and taking the 0th order approximation of the diffusion coefficient is likely to fail. To come up with a good proposal in these cases, we propose a simulation-based approach: if our observations are in a similar position, then we can simply propagate the signal process a few times to come up with a good proposal. Think about this for the FHN model...!
-- When locally linearising an SDE to find an appropriate Linear SDE, if the drift coefficient is a constant (so `db` is 0), then if one has chosen an OU proposal (forward, end_pt or aux_bridge), then the algorithm will break.
-- Assuming that the compute cost remains constant, we would assume that performance would be better from linearising the drift coefficient (i.e using an OU). Thus, default behaviour in the package should be set to use a diagonal OU Linear SDE.
-
+- $SMC^2$
 
 
