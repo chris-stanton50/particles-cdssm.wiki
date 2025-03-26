@@ -4,8 +4,8 @@
 
 ## Development
 
-- [Notes for MV MCMC Development](notes-for-mv-mcmc-development.md)
-- [To do List](to-do-list.md)
+- [Notes for MV MCMC Development](notes-for-mv-mcmc-development)
+- [To do List](to-do-list)
 
 ## Theory
 
