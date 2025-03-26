@@ -1,17 +1,17 @@
-# Documentation
+# Home
 
-- [Home](./Home.md)
+- [API](Home)
 
 ## Development
 
-- [MCMC Implementation](./development/mv_mcmc_notes.md)
-- [Dev to do list](./development/to_do.md)
+- [Notes for MV MCMC Development](notes-for-mv-mcmc-development.md)
+- [To do List](to-do-list.md)
 
 ## Theory
 
-- [Methodology Notes](./theory/methodology_notes.md)
-- [Dicretised Model](./theory/discretised_model.md)
-- [Function Space Model](./theory/function_space_model.md)
+- [Summary of your Field](Summary-of-your-field)
+- [Dicretised Model](discretised-model)
+- [Function Space Model](function-space-model)
 
 <!-- ## Getting Started
 - [Introduction](Introduction)
