@@ -13,7 +13,11 @@
 - [Dicretised Model](discretised-model)
 - [Function Space Model](function-space-model)
 
-<!-- ## Getting Started
+<!-- 
+Example of how to setup the _Sidebar.md file in 
+a Github repo is presented below:
+
+## Getting Started
 - [Introduction](Introduction)
 - [Installation](Installation)
 - [Quick Start](Quick-Start)

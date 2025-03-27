@@ -1,7 +1,10 @@
 Welcome to the particles-cdssm wiki!
+
 We present a high level API below for the functions implemented within the `particles_cdssm` package:
 
 # Algorithms for v0.1
+
+The classes/functions listed below will comprise the first release version of the `particles_cdssm` package. Some of the particle-MCMC based classes remain under development, in the `dev-mcmc` branch.
 
 ## Online Filtering ($X_t | Y_{1:t}=y_{1:t}$)
 
@@ -51,28 +54,31 @@ Implements a particle based smoothing method, either for standard `SSMs` or for 
 To be used in conjunction with `particles.utils.multiplexer` to run either `SMC` or `CDSSM_SMC` based smoothing algorithms in parallel.
 
 - Particle MCMC-based smoothers
-    - PIMH (`particles_cdssm.mcmc.CDSSM_PIMH`) (*Under Development*)
-    - iCMSC (`particles_cdssm.mcmc.CDSSM_ICSMC`) (*Under Development*)
+    - PIMH (`particles_cdssm.mcmc.CDSSM_PIMH`) (*Under Development in dev-mcmc*)
+    - iCMSC (`particles_cdssm.mcmc.CDSSM_ICSMC`) (*Under Development in dev-mcmc*)
 
 ## Joint Offline Smoothing ($X_{1:t}, \theta | Y_{1:t}=y_{1:t}$)
 
 - Particle MCMC
-    - Particle Marginal Metropolis Hastings (PMMH) (`particles_cdssm.mcmc.CDSSM_PMMH`) (*Under Development*)
-    - Particle Gibbs (PG) (`particles_cdssm.mcmc.CDSSM_ParticleGibbs`) (`backward_step = False`) (*Under Development*)
-    - Particle Gibbs with Backward Step (PGBS) (`particles_cdssm.mcmc.CDSSM_ParticleGibbs`)(`backward_step = True`) (*Under Development*)
-
+    - Particle Marginal Metropolis Hastings (PMMH) (`particles_cdssm.mcmc.CDSSM_PMMH`) (*Under Development in dev-mcmc*)
+    - Particle Gibbs (PG) (`particles_cdssm.mcmc.CDSSM_ParticleGibbs`) (`backward_step = False`) (*Under Development in dev-mcmc*)
+    - Particle Gibbs with Backward Step (PGBS) (`particles_cdssm.mcmc.CDSSM_ParticleGibbs`)(`backward_step = True`) (*Under Development in dev-mcmc*)
 
 # For future development
 
+The items listed below will be a part of future developments:
+
 ## Online Smoothing for Additive Functionals ($X_{1:t} | Y_{1:t}=y_{1:t}$)
 
-To be built/tested in the `collectors.py` module. Move to a separate branch before releasing:
+A draft of this is on the branch `dev-online-smth`: this will not be included in the first release:
 
-- Forward Additive-$\mathcal{O}(N^2)$
-- Forward Additive-MCMC
+In the draft version, each of the collectors has been extended to store estimators w.r.t multiple additive functionals.
 
-## Joint Online Smoothing ($X_{1:t}, \theta | Y_{1:t}=y_{1:t}$)
+- Naive online smoothing (equiv to genealogy tracking) (`particles_cdssm.collectors.MultiOnline_smooth_naive`)
+- Forward Additive $\mathcal{O}(N^2)$ (`particles_cdssm.collectors.MultiOnline_smooth_ON2`)
+- Forward Additive MCMC (`particles_cdssm.collectors.MultiOnline_smooth_mcmc`)
 
-- $SMC^2$
+## Joint Online Smoothing for CD-SSMs: ($X_{1:t}, \theta | Y_{1:t}=y_{1:t}$)
 
+One could also in the future implement a version of $SMC^2$ that is compatible for CD-SSMs. An issue here would be the computational cost.
 
