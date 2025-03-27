@@ -81,4 +81,3 @@ In the draft version, each of the collectors has been extended to store estimato
 ## Joint Online Smoothing for CD-SSMs: ($X_{1:t}, \theta | Y_{1:t}=y_{1:t}$)
 
 One could also in the future implement a version of $SMC^2$ that is compatible for CD-SSMs. An issue here would be the computational cost.
-
