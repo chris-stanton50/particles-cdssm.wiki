@@ -54,5 +54,4 @@ Alternative FFBS (Forward Filtering, Backward Sampling) algorithms that are base
 
 To test whether the smoothing algorithms are implemented correctly, we test for each of the 3 transformed Feynamn-Kac models: the `BootstrapReparameterisedDA`, the `ForwardReparametersedDA` and the `BackwardReparameterisedDA`, whether the ancestors are changing, and whether the methods that change ancestors result in estimation of the correct new target distribution. This can be evaluated through a single run of the particle smoother, for a large number of particles.
 
-The tests for the filtering problem evaluate whether the pathspace likelihoods for the diffusion bridge proposals and the pathspace likelihoods constructed using Girsanov's formula are implemented correctly. This test only evaluates whether the `logpt` function, constructed for each of the reparameterised Feynman-Kac models, is implemented correctly.   
-
+The tests for the filtering problem evaluate whether the pathspace likelihoods for the diffusion bridge proposals and the pathspace likelihoods constructed using Girsanov's formula are implemented correctly. This test only evaluates whether the `logpt` function, constructed for each of the reparameterised Feynman-Kac models, is implemented correctly.

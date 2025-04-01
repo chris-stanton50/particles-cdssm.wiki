@@ -16,7 +16,13 @@ For each of the 4 types of diffusion process (SDE, MvEllipticSDE, MvIntegratedSD
 
 Also, add some Github actions to automate the testing - this will make it better for when it is released.
 
-## 3. Path dependent observation densities: for SV-CD-SSMs:
+## 3. Automated evaluation of the Predictive Distribution
+
+Given fixed parameters for a State Space Model, one can estimate via Monte Carlo, the predictive distribution of the latent signal $X_{t+1} | Y_{1:t}=y_{1:t}$ and the predictive distribution of the future observation: $Y_{t+1} | Y_{1:t}=y_{1:t}$. This could be further extended, to K-step ahead prediction.
+
+There are multiple issues with the current setup, as to why we can't use this approach:
+
+## 4. Path dependent observation densities: for SV-CD-SSMs:
 
 Currently, the observation densities in a CD-SSM must depend only on a function of the end point of the path. We would like to run experiments on SV-CD-SSMs, for which the observation density depends on a function of the full path. To do this, we need to change the API for CD-SSMs so that the observation density can be a function of the full path. This will be useful for the MSc projects.
 
