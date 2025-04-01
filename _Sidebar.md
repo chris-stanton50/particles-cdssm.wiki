@@ -6,6 +6,7 @@
 
 
 - [Future Development List](future-development-list)
+- [Functionaility Tests](functionality-tests)
 - [Notes for MV MCMC Development](notes-for-mv-mcmc-development)
 
 ## Theory
