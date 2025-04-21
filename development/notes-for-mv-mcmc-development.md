@@ -22,13 +22,6 @@ Implement 1. and 2., as 1. is important for testing the smoothing. 2. is importa
 
 To save time, you could implement the MCMC in just the equidistant points case and save the non-equidistant point case for future development.
 
-To do tomorrow: 
-
-- Debug the `multiCDSSM_SMC` and the `modif_smoothing_worker` functions.
-- Go through your files and ensure that imports are going to the correct place, since you have moved everything to `core.py`
-- Go into the `parallel_filt_smth.py` file, and debug with the script with the updates you have made.
-- Write some code that you could run on the cluster that conducts comprehensive tests. Look into Github actions.
-
 # MV-MCMC Implementation
 
 Questions:
@@ -54,7 +47,6 @@ The init method will need:
 - `CDSSMCls`: Usually Gaussian CDSSM
 
 We can then write a method and call it something like `build_cdssm` that will, given some value of the parameter, construct the cdssm.
-This 
 
 - The MCMC object needs the `ModelSDECls` and the `CDSSMCls`. 
 - Split out into SDE params and Obs params.
@@ -69,6 +61,7 @@ We will then need to define: for any particle MCMC method:
 - `Nx`: The number of particles to use within the PF.
 - `backward_step`: Whether to use the backward step within PG.
 The rest of the things that we need to define are just algorithm settings.
+
 
 # Interface for Creating SSM/CDSSM Class instances from parameters
 
